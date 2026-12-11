@@ -1,0 +1,11 @@
+[
+  {
+    "file": "my_board_01.jpg",
+    "title": "Home board, evening light",
+    "source": "own photo",
+    "license": "own work",
+    "category": "external (generalisation test)",
+    "side_to_move": "w",
+    "ground_truth_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  }
+]

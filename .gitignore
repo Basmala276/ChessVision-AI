@@ -1,0 +1,30 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+.ipynb_checkpoints/
+*.log
+runs/
+.DS_Store
+Thumbs.db
+# downloaded sample photos (re-create with scripts/prepare_samples.py)
+samples/dataset_test/*.jpg
+samples/external/*.jpg
+samples/external/*.jpeg
+samples/external/*.png
+# Large weights: keep them out of git unless you use Git LFS
+# models/*.pt
+
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+kaggle.json
+move_detection_pairs.zip

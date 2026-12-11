@@ -1,0 +1,31 @@
+{
+  "base_frac": 0.05,
+  "use_orientation_fix": false,
+  "recognition_test": {
+    "(A) GT corners + our pieces": {
+      "square accuracy %": 99.95,
+      "board match %": 98.37,
+      "boards with <=1 error %": 99.35,
+      "mean errors / board": 0.03,
+      "valid FEN %": 99.67
+    },
+    "(B) full pipeline": {
+      "square accuracy %": 99.95,
+      "board match %": 98.37,
+      "boards with <=1 error %": 99.35,
+      "mean errors / board": 0.03,
+      "valid FEN %": 99.67
+    }
+  },
+  "policy_test": {
+    "MLP baseline (FestinBiju)": {
+      "top-1 %": 21.07,
+      "top-3 %": 39.93
+    },
+    "our CNN policy": {
+      "top-1 %": 34.77,
+      "top-3 %": 60.34
+    }
+  },
+  "move_detection_pairs": 302
+}

@@ -1,0 +1,91 @@
+{
+  "_comment": "Values transcribed verbatim from the printed outputs of the executed notebook (notebook65200d5aca.ipynb). results.json (also from the notebook, cell 41) is read separately and takes precedence for the values it contains.",
+  "dataset": {
+    "name": "ChessReD2K (Kaggle copy: franciscoana/chessboard-corner-detect)",
+    "split": "official ChessReD2K split by game",
+    "train_images": 1442, "val_images": 330, "test_images": 306,
+    "train_games": [19, 22, 28, 38, 41, 42, 56, 61, 72, 78, 83, 87, 91, 99],
+    "val_games": [6, 47, 58],
+    "test_games": [0, 33, 76],
+    "source_cell": 11
+  },
+  "base_frac_tuning": {
+    "source_cell": 18,
+    "note": "Ground-truth corners + ground-truth boxes, tuned on every 3rd train image",
+    "rows": [
+      {"base_frac": 0.00, "square_acc": 99.99, "board_match": 99.6},
+      {"base_frac": 0.05, "square_acc": 100.00, "board_match": 100.0},
+      {"base_frac": 0.10, "square_acc": 100.00, "board_match": 100.0},
+      {"base_frac": 0.15, "square_acc": 100.00, "board_match": 100.0},
+      {"base_frac": 0.20, "square_acc": 99.99, "board_match": 99.8},
+      {"base_frac": 0.25, "square_acc": 99.77, "board_match": 94.8},
+      {"base_frac": 0.30, "square_acc": 98.90, "board_match": 75.9}
+    ],
+    "chosen": 0.05,
+    "test_upper_bound": {"square_acc": 100.00, "board_match": 100.0}
+  },
+  "corner_detection": {
+    "source_cell": 24,
+    "model": "YOLO11s detector, 4 classes (a8, h8, h1, a1), imgsz 1024, 50 epochs",
+    "val_mAP50": 0.997, "val_mAP50_95": 0.944,
+    "val_corner_error_single_pass_pct": 0.19, "val_corner_error_refined_pct": 0.25,
+    "use_corner_refine": false,
+    "test_images": 306, "test_board_not_found": 0,
+    "test_mean_corner_error_pct_of_board_side": 0.15,
+    "test_mean_corner_error_squares": 0.01,
+    "test_images_error_below_quarter_square_pct": 100.0,
+    "test_orientation_correct_pct": 100.0
+  },
+  "piece_detection": {
+    "source_cell": 26,
+    "model": "YOLO11s detector, 12 classes, imgsz 1024 (early stop: best epoch 14 of 39)",
+    "val_mAP50": 1.0, "val_mAP50_95": 0.912,
+    "test_precision": 0.999, "test_recall": 0.997,
+    "test_mAP50": 0.999, "test_mAP50_95": 0.904,
+    "test_instances": 6294,
+    "per_class": [
+      {"class": "P", "AP50": 1.00, "AP50_95": 0.883},
+      {"class": "R", "AP50": 1.00, "AP50_95": 0.887},
+      {"class": "N", "AP50": 1.00, "AP50_95": 0.885},
+      {"class": "B", "AP50": 1.00, "AP50_95": 0.932},
+      {"class": "Q", "AP50": 1.00, "AP50_95": 0.927},
+      {"class": "K", "AP50": 1.00, "AP50_95": 0.930},
+      {"class": "p", "AP50": 0.99, "AP50_95": 0.887},
+      {"class": "r", "AP50": 1.00, "AP50_95": 0.891},
+      {"class": "n", "AP50": 1.00, "AP50_95": 0.869},
+      {"class": "b", "AP50": 1.00, "AP50_95": 0.910},
+      {"class": "q", "AP50": 1.00, "AP50_95": 0.927},
+      {"class": "k", "AP50": 1.00, "AP50_95": 0.920}
+    ]
+  },
+  "orientation_fix": {
+    "source_cell": 29,
+    "val_square_acc_plain": 99.91, "val_square_acc_with_fix": 96.01, "use_orientation_fix": false
+  },
+  "square_confusions": {
+    "source_cell": 30,
+    "most_frequent": [
+      {"true": "p", "pred": "empty", "count": 3},
+      {"true": "P", "pred": "empty", "count": 2},
+      {"true": "q", "pred": "n", "count": 1},
+      {"true": "p", "pred": "b", "count": 1},
+      {"true": "b", "pred": "empty", "count": 1},
+      {"true": "Q", "pred": "K", "count": 1}
+    ]
+  },
+  "policy": {
+    "source_cells": [34, 35, 36],
+    "data": "Lichess games.csv (datasnaek/chess), 19,113 games, split by game: 1,041,494 train / 115,107 test positions",
+    "epochs": 8,
+    "stockfish_agreement": {"top1_pct": 35.0, "in_top3_pct": 59.0, "n_positions": 300, "think_time_s": 0.05}
+  },
+  "move_detection": {
+    "source_cell": 38,
+    "pairs": 302,
+    "accuracy_turn_known_pct": 100.0,
+    "accuracy_turn_unknown_pct": 99.7
+  },
+  "real_world": {
+    "note": "The notebook contains no evaluation on photos outside ChessReD. Real-world generalisation (other boards, piece sets, lighting, camera angles) has not been measured."
+  }
+}
